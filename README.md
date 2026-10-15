@@ -4,9 +4,6 @@ A responsive recipe search app built with **pure HTML, CSS, and Vanilla JavaScri
 
 **🔗 Live Demo:** _[add your GitHub Pages / Netlify link here]_
 
-![Screenshot](./screenshot.png)
-_[Replace with an actual screenshot of the app]_
-
 ## Features
 
 - 🔍 **Live search** with 400ms debounce — no wasted requests on every keystroke
@@ -63,7 +60,6 @@ No installation or build step required.
 
 یک اپلیکیشن جست‌وجوی دستور غذای ریسپانسیو، ساخته‌شده با **HTML، CSS و جاوااسکریپت خالص (ES6+)** — بدون فریم‌ورک، بدون ابزار بیلد. جست‌وجوی غذا بر اساس نام یا دسته‌بندی با استفاده از API رایگان [TheMealDB](https://www.themealdb.com/)، نمایش کامل مواد اولیه و طرز تهیه در یک مودال، ذخیره‌ی علاقه‌مندی‌ها، و سوییچ بین زبان انگلیسی و فارسی (با پشتیبانی از راست‌چین).
 
-**🔗 دموی زنده:** _[لینک GitHub Pages یا Netlify خودت رو اینجا بذار]_
 
 ## ویژگی‌ها
 
