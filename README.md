@@ -1,79 +1,71 @@
-Food_Recipe_Finder
-🍲 Food Recipe Finder
-A responsive recipe search app built with pure HTML, CSS, and Vanilla JavaScript (ES6+) — no frameworks, no build tools. Search meals by name or category using the free TheMealDB API, view full ingredients and instructions in a modal, save favorites, and switch between English and Persian (with RTL support).
+# Food Recipe Finder 🍲
 
-🔗 Live Demo: [add your GitHub Pages / Netlify link here]
+A responsive recipe search app built with **pure HTML, CSS and Vanilla JavaScript (ES6+)**.
+It uses the free [TheMealDB API](https://www.themealdb.com/api/json/v1/1/search.php?s=chicken)
+(no API key needed). Built as a beginner-friendly portfolio project — no frameworks,
+no build tools, easy to read and explain in interviews.
 
-Features
-🔍 Live search with 400ms debounce — no wasted requests on every keystroke
-🌐 Bilingual search — supports common Persian food terms (e.g. “مرغ” → chicken) via a built-in translation map, on top of full English search
-🗂️ Category filter, populated dynamically from the API
-📖 Details modal with full ingredient list and instructions, closable via button, backdrop click, or Esc
-❤️ Favorites, persisted in localStorage as a single JSON array
-🌙 Dark/light theme toggle, persisted across sessions
-🌍 English / فارسی UI toggle with full LTR/RTL layout switching
-⏳ Loading and error states handled gracefully, with stale-response protection on fast successive searches
-♿ Keyboard-accessible cards and modal, semantic HTML, aria-* attributes throughout
-Tech Stack
-HTML5 (semantic markup, accessibility attributes)
-CSS3 (mobile-first, CSS custom properties for theming, logical properties for RTL)
-Vanilla JavaScript (ES6+): fetch, async/await, closures, event delegation, localStorage
-TheMealDB API (free tier, no API key required)
-Project Structure
-food-recipe-finder/
-├── index.html      # Semantic page structure
-├── style.css       # Mobile-first responsive styles + theming
-├── script.js       # App logic: i18n, API calls, rendering, event handling
-└── README.md
-Getting Started
-No installation or build step required.
+> <!-- Screenshot here -->
+> **Screenshot:** _Add a screenshot of the app here (e.g. `screenshot.png`)._
 
-Clone the repo:
-git clone https://github.com/shayanadeli/food-recipe-finder.git
-Open index.html directly in your browser, or serve it with a local dev server (e.g. VS Code’s Live Server extension) for the smoothest experience.
-Search for a meal (e.g. chicken, pasta, or the Persian word مرغ) or pick a category to browse.
-Implementation Notes
-Race-condition safe search: a shared request counter ensures that if a slower, older API response arrives after a newer one, it’s silently discarded instead of overwriting fresher results.
-Favorites are stored under a single localStorage key as an array of meal IDs, keeping future features (like a dedicated “My Favorites” page) simple to build.
-Category filter responses from TheMealDB don’t include a category name field, so the selected category is passed through manually as a fallback label.
-Persian search support works through a small local dictionary of common food terms — not a full translation API — mapping Persian input to the English term TheMealDB expects.
-License
-🍲 جست‌وجوی دستور غذا
-یک اپلیکیشن جست‌وجوی دستور غذای ریسپانسیو، ساخته‌شده با HTML، CSS و جاوااسکریپت خالص (ES6+) — بدون فریم‌ورک، بدون ابزار بیلد. جست‌وجوی غذا بر اساس نام یا دسته‌بندی با استفاده از API رایگان TheMealDB، نمایش کامل مواد اولیه و طرز تهیه در یک مودال، ذخیره‌ی علاقه‌مندی‌ها، و سوییچ بین زبان انگلیسی و فارسی (با پشتیبانی از راست‌چین).
+> **Live demo:** _Add your demo link here (e.g. GitHub Pages / Netlify URL)._
 
-ویژگی‌ها
-🔍 جست‌وجوی زنده با تاخیر ۴۰۰ میلی‌ثانیه‌ای (debounce) — بدون درخواست اضافه به ازای هر حرف
-🌐 جست‌وجوی دوزبانه — پشتیبانی از کلمات رایج فارسی (مثل «مرغ» → chicken) از طریق یک دیکشنری داخلی، علاوه بر جست‌وجوی کامل انگلیسی
-🗂️ فیلتر بر اساس دسته‌بندی، به‌صورت پویا از API خونده میشه
-📖 مودال جزئیات با لیست کامل مواد اولیه و طرز تهیه، قابل بستن با دکمه، کلیک بیرون، یا کلید Esc
-❤️ علاقه‌مندی‌ها، ذخیره‌شده در localStorage به‌صورت یک آرایه‌ی JSON واحد
-🌙 سوییچ تم روشن/تاریک، حفظ‌شده بین جلسات
-🌍 سوییچ کامل رابط کاربری بین انگلیسی و فارسی با تغییر جهت صفحه (LTR/RTL)
-⏳ مدیریت درست حالت‌های لودینگ و خطا، همراه با محافظت در برابر جواب‌های قدیمی هنگام جست‌وجوی سریع و پشت‌سرهم
-♿ دسترسی‌پذیری کامل با کیبورد روی کارت‌ها و مودال، HTML سمنتیک، و اتریبیوت‌های aria-*
-تکنولوژی‌ها
-HTML5 (مارک‌آپ سمنتیک، اتریبیوت‌های دسترسی‌پذیری)
-CSS3 (موبایل‌فرست، متغیرهای CSS برای تم، ویژگی‌های منطقی برای RTL)
-جاوااسکریپت خالص (ES6+): fetch، async/await، کلوژر، event delegation، localStorage
-API رایگان TheMealDB (بدون نیاز به کلید API)
-نحوه اجرا
-نیازی به نصب یا بیلد نیست.
+---
 
-۱. ریپازیتوری رو کلون کن:
+## Features
 
-git clone https://github.com/shayanadeli/food-recipe-finder.git
-۲. فایل index.html رو مستقیم توی مرورگر باز کن، یا برای تجربه‌ی بهتر با یک سرور محلی (مثلاً افزونه‌ی Live Server توی VS Code) اجراش کن. ۳. اسم یه غذا بنویس (مثل chicken، pasta، یا کلمه‌ی فارسی مرغ) یا یه دسته‌بندی انتخاب کن.
+- 🔍 Meal search by name with **400ms debounce** (no request per keystroke)
+- 🗂️ Filter by category (category list loaded from the API)
+- 📱 Responsive card grid: photo, name, category
+- 📖 Details modal: full ingredient list + cooking instructions
+  (closes with ✕ button, outside click, or `ESC`)
+- ❤️ Favorites saved in `localStorage` under **one key `"favorites"`**
+  as a JSON array of meal IDs (survives page refresh)
+- 🌙 Dark / light theme toggle, persisted in `localStorage`
+- 🌍 Bilingual UI: **English / فارسی** toggle with LTR/RTL switch
+  (meal data itself stays English — the API has no Persian)
+- ⏳ Loading spinner + friendly error/empty states, no console errors
 
-نکات پیاده‌سازی
-جست‌وجوی امن در برابر race condition: یک شمارنده‌ی درخواست مشترک تضمین می‌کنه اگه جواب یه درخواست قدیمی‌تر دیرتر از یه درخواست جدیدتر برسه، به‌جای بازنویسی نتایج تازه، نادیده گرفته میشه.
-علاقه‌مندی‌ها در یک کلید واحد localStorage به‌صورت آرایه‌ای از شناسه‌های غذا ذخیره میشن، که ساخت فیچرهای آینده (مثل صفحه‌ی جدا برای «علاقه‌مندی‌های من») رو ساده می‌کنه.
-پاسخ‌های فیلتر دسته‌بندی از TheMealDB فیلد اسم دسته رو ندارن، پس دسته‌ی انتخاب‌شده به‌صورت دستی به‌عنوان یک fallback پاس داده میشه.
-پشتیبانی از جست‌وجوی فارسی از طریق یک دیکشنری محلی کوچیک از کلمات رایج غذایی انجام میشه، نه یک API ترجمه‌ی کامل — کلمات فارسی رو به معادل انگلیسی‌شون که TheMealDB نیاز داره تبدیل می‌کنه.
-لایسنس
-Beta
-AI can make mistakes, so double-check it.
-0 / 0
-used queries
+## Tech stack
 
+- HTML5 (semantic tags, `label`s, image `alt`s, `aria-live` status)
+- CSS3 (mobile-first, CSS variables for theming, media queries)
+- Vanilla JavaScript ES6+ (`async/await`, `fetch`, `debounce`, `localStorage`)
+- API: TheMealDB (`search.php`, `filter.php`, `list.php`, `lookup.php`)
 
-1
+## Project structure
+
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Semantic skeleton: header (title + theme/lang buttons), search + filter controls, loading/error/grid sections, details modal, footer |
+| `style.css` | Mobile-first responsive styles, light/dark themes via `[data-theme]`, RTL-ready (driven by `dir` on `<html>`) |
+| `script.js` | Single file, logically split: constants + `i18n` dictionary → API functions → UI/render functions → main wiring (`debounce`, events, `init`) |
+
+## How to run
+
+No install, no build step. Pick one:
+
+**Option A — just open it:**
+1. Double-click `index.html` (opens via `file://`, works fine).
+
+**Option B — Live Server (recommended, e.g. for the language toggle and fetch):**
+1. Open the project folder in VS Code.
+2. Install the *Live Server* extension.
+3. Right-click `index.html` → **Open with Live Server**.
+
+Then type a meal name (e.g. `chicken`) or pick a category.
+
+## API reference (TheMealDB, free)
+
+- Search: `https://www.themealdb.com/api/json/v1/1/search.php?s={query}`
+- Filter by category: `https://www.themealdb.com/api/json/v1/1/filter.php?c={category}`
+- Category list: `https://www.themealdb.com/api/json/v1/1/list.php?c=list`
+- Meal details: `https://www.themealdb.com/api/json/v1/1/lookup.php?i={id}`
+
+## Notes for reviewers
+
+- Favorites use **one** key: `localStorage.setItem('favorites', JSON.stringify([id1, id2]))`,
+  so a future "My Favorites" view only needs one `getItem` + a `lookup` loop.
+- Filter responses carry no `strCategory`, so the selected category name is passed
+  as a fallback label when rendering those cards.
+- A tiny request counter (`latestRequestId`) ignores stale/slow responses.
