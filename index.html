@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Food Recipe Finder — search meals with TheMealDB API. Vanilla JS portfolio project." />
+  <title>Food Recipe Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 data-i18n="appTitle">Food Recipe Finder</h1>
+        <p class="subtitle" data-i18n="appSubtitle">Search recipes, filter by category, save your favorites.</p>
+      </div>
+      <div class="header-actions">
+        <button id="langToggle" type="button" class="btn btn-ghost" aria-label="Switch language">فارسی</button>
+        <button id="themeToggle" type="button" class="btn btn-ghost" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Search + filter controls -->
+    <section class="controls" aria-label="Search and filter">
+      <div class="field">
+        <label for="searchInput" data-i18n="searchLabel">Search meal</label>
+        <input
+          type="search"
+          id="searchInput"
+          autocomplete="off"
+          data-i18n-placeholder="searchPlaceholder"
+          placeholder="e.g. chicken, pasta, soup…"
+        />
+        <p class="hint" data-i18n="searchHint">Tip: search in English (e.g. chicken) — common Persian words work too.</p>
+      </div>
+      <div class="field">
+        <label for="categorySelect" data-i18n="categoryLabel">Category</label>
+        <select id="categorySelect">
+          <option value="" data-i18n="allCategories">All categories</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Status: loading / message -->
+    <div id="loading" class="loading" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <p data-i18n="loadingText">Loading…</p>
+    </div>
+
+    <div id="message" class="message" role="status" hidden></div>
+
+    <!-- Results -->
+    <section aria-labelledby="resultsTitle">
+      <div class="results-head">
+        <h2 id="resultsTitle" data-i18n="resultsTitle">Results</h2>
+        <p id="resultCount" class="result-count" aria-live="polite"></p>
+      </div>
+      <ul id="mealsGrid" class="grid"></ul>
+    </section>
+  </main>
+
+  <!-- Details modal -->
+  <div id="modalBackdrop" class="backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" type="button" class="btn btn-ghost modal-close" aria-label="Close">✕</button>
+      <img id="modalImg" class="modal-img" src="" alt="" />
+      <div class="modal-body">
+        <h2 id="modalTitle"></h2>
+        <p id="modalMeta" class="modal-meta"></p>
+        <button id="modalFav" type="button" class="btn btn-primary">♡</button>
+        <h3 data-i18n="ingredientsTitle">Ingredients</h3>
+        <ul id="modalIngredients" class="ingredients"></ul>
+        <h3 data-i18n="instructionsTitle">Instructions</h3>
+        <p id="modalInstructions" class="instructions"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footerText">Data by TheMealDB — built with HTML, CSS &amp; Vanilla JS.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
